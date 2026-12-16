@@ -25,6 +25,7 @@ def audit_text(text: str, source: str = "trace.jsonl") -> Report:
     findings = []
     running = "00000000"
     prev_step = 0
+    step_seen = False
     prev_ts = ""
     lineno = 0
     for raw in text.splitlines():
@@ -43,10 +44,11 @@ def audit_text(text: str, source: str = "trace.jsonl") -> Report:
                                  f"prev={declared_prev[:8]} expected={running[:8]}"))
         step = ev.get("step")
         if isinstance(step, int):
-            if prev_step and step != prev_step + 1:
+            if step_seen and step != prev_step + 1:
                 findings.append(make(RULE_BY_ID, source, lineno, "TS002",
                                      f"step={step} expected={prev_step + 1}"))
             prev_step = step
+            step_seen = True
         ts = str(ev.get("ts", ""))
         if ts and prev_ts and ts < prev_ts:
             findings.append(make(RULE_BY_ID, source, lineno, "TS003",
