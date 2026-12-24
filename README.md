@@ -6,20 +6,24 @@
 
 ```bash
 cd trailseal
-python -m pip install -e .
+python -m pip install "trailseal @ git+https://github.com/xuange-hu/trailseal@v1"
 python -m trailseal --trace config/trace.jsonl
 python -m trailseal --trace config/trace.jsonl --format json
 python -m trailseal --trace config/trace.jsonl --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 trailseal report
   scanned   : 3
-  findings  : 2
-  [critical  ] TS001 trace.jsonl:3 broken hash chain
-             evidence: prev=0000… expected=9f2c…
+  findings  : 3
+  [critical] TS001 trace.jsonl:3 broken hash chain
+             evidence: prev=deadbe expected=b3d90e
+  [high    ] TS002 trace.jsonl:3 sequence gap or reorder
+             evidence: step=4 expected=3
+  [medium  ] TS003 trace.jsonl:3 timestamp regression
+             evidence: ts=2026-12-01T09:59:59Z after 2026-12-01T10:00:01Z
 ```
 
 ## 规则表
