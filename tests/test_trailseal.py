@@ -54,3 +54,8 @@ def test_passes_gate_thresholds():
     assert m.passes(r, "none") is True
     if r.findings:
         assert m.passes(r, r.findings[0].severity) is False
+
+def test_missing_input_exits_two(tmp_path):
+    import importlib
+    cli = importlib.import_module("trailseal.__main__")
+    assert cli.main(['--trace', str(tmp_path / "missing-input")]) == 2
